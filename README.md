@@ -1,10 +1,10 @@
-# Abalo – University Web Application
+# Abalo – Online Marketplace
 
 **Course:** Datenbanken und Webtechnologien (DBWT2), FH Aachen, Summer Semester 2026  
 **Type:** University team project / learning application  
 **Stack:** PHP 8.2+, Laravel 12, PostgreSQL, Vue 3, Vite, PrimeVue, Node.js WebSocket (`ws`)
 
-Abalo is a university exercise project for managing articles, browsing/searching listings, a shopping cart and real-time notification demonstrations. This is **not** a production-ready marketplace. It evolved through course milestones; some routes and UI pages are demonstrations rather than completed commercial features.
+A full-stack marketplace prototype developed during DBWT2 at FH Aachen. It combines product search, shopping cart management and real-time offer notifications with a Laravel backend, PostgreSQL database and Vue frontend. Some coursework demonstrations remain incomplete.
 
 ## Implemented features
 
@@ -22,6 +22,16 @@ Seller browser → POST /api/articles/{id}/offer (Laravel + CSRF)
                → server-side owner check using the login session
                → POST http://127.0.0.1:8080/notify (Node.js, local only)
                → WebSocket broadcast → viewer browser
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Vue frontend] --> B[Laravel backend]
+    B --> C[(PostgreSQL)]
+    B --> D[Node.js bridge]
+    D --> E[WebSocket clients]
 ```
 
 ## Running locally (Windows / PowerShell)
@@ -101,4 +111,4 @@ tests/                  Laravel feature tests
 
 ## Team and attribution
 
-Developed as a **team project at FH Aachen**. The original GitLab coursework and contributions belong to the project team; the later repository import and bug fixes should not be represented as a solo implementation. If you publish this project, ensure your teammates and FH Aachen permit public redistribution. Document your personal contributions accurately in your CV or portfolio.
+Developed as a **team project at FH Aachen**. The repository contains coursework and subsequent fixes. Contributions are shared across the project team; redistribution remains subject to university and teammate permissions.
